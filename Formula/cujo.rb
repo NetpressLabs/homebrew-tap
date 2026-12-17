@@ -1,7 +1,6 @@
 class Cujo < Formula
   desc "Command-line tool that fetches scans from a WebDAV scan server"
   homepage "https://github.com/NetpressLabs/cujo"
-  version "0.1.1"
   license "MIT"
 
   if Hardware::CPU.arm?
