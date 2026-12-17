@@ -1,0 +1,32 @@
+#!/bin/sh
+# Usage: bin/bump FORMULA TAG SHA256SUMS
+set -eu
+
+formula=$1
+tag=$2
+sums=$3
+
+awk -v tag="$tag" -v sums="$sums" '
+  BEGIN {
+    while ((getline line < sums) > 0) {
+      split(line, field, " ")
+      sha[field[2]] = field[1]
+    }
+  }
+  /^ *url "/ {
+    sub(/\/download\/[^\/]+\//, "/download/" tag "/")
+    file = $0
+    sub(/.*\//, "", file)
+    sub(/".*/, "", file)
+    if (!(file in sha)) {
+      print "no checksum for " file " in " sums > "/dev/stderr"
+      exit 1
+    }
+    want = sha[file]
+  }
+  /^ *sha256 "/ {
+    sub(/"[0-9a-f]*"/, "\"" want "\"")
+  }
+  { print }
+' "$formula" > "$formula.new" || { rm -f "$formula.new"; exit 1; }
+mv "$formula.new" "$formula"

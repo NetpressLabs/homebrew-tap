@@ -24,3 +24,14 @@ brew install netpresslabs/tap/cujo
 
 Each formula installs the prebuilt binary from the tool's GitHub release, checked against its SHA-256, so
 nothing is compiled on your Mac.
+
+## Updating a formula
+
+A tool's release workflow updates its formula after each tagged release. It runs `bin/bump`, which points every
+`url` in the formula at the new tag and takes each archive's checksum from the release's `SHA256SUMS`:
+
+```
+bin/bump Formula/cujo.rb v0.1.2 SHA256SUMS
+```
+
+The workflow pushes the change with a deploy key that can write only to this repo.
