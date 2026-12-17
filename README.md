@@ -19,7 +19,7 @@ brew trust --tap netpresslabs/tap
 
 | Formula | What it does |
 |---|---|
-| [`cujo`](https://github.com/NetpressLabs/cujo) | Fetch your scans from a WebDAV scan server, from the command line |
+| [`cujo`](https://github.com/NetpressLabs/cujo) | Command-line tool that fetches scans from a WebDAV scan server |
 
 Each formula installs the prebuilt binary from the tool's GitHub release, checked against its SHA-256, so
 nothing is compiled on your Mac.
