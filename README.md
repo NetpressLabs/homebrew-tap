@@ -4,15 +4,16 @@ Homebrew formulae for NetpressLabs command-line tools.
 
 ## Installing
 
+Homebrew loads formulae only from taps you trust, so trust this tap once:
+
+```
+brew trust netpresslabs/tap
+```
+
+Then install:
+
 ```
 brew install netpresslabs/tap/cujo
-```
-
-Homebrew trusts only its own taps by default. If it refuses to load the formula, trust this tap once,
-then install again:
-
-```
-brew trust --tap netpresslabs/tap
 ```
 
 ## Formulae
